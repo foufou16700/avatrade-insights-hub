@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Avatrade Insights Hub — أدوات تعليمية لإدارة المخاطر ونماذج الخدمات</title>
+<style>
+:root {
+--bg: #0b1120;
+--surface: #111827;
+--surface-2: #1e293b;
+--text: #f8fafc;
+--muted: #94a3b8;
+--accent: #10b981;
+--accent-dark: #059669;
+--accent-soft: rgba(16, 185, 129, 0.14);
+--warn: #f59e0b;
+--border: rgba(148, 163, 184, 0.16);
+--radius: 16px;
+}
+
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+
+body {
+font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Arabic", Tahoma, sans-serif;
+background: linear-gradient(180deg, #070b14 0%, var(--bg) 45%, #090e1a 100%);
+color: var(--text);
+line-height: 1.7;
+min-height: 100vh;
+}
+
+.container {
+width: 100%;
+max-width: 1080px;
+margin: 0 auto;
+padding: 0 20px;
+}
+
+header {
+position: sticky;
+top: 0;
+z-index: 20;
+backdrop-filter: blur(12px);
+background: rgba(11, 17, 32, 0.85);
+border-bottom: 1px solid var(--border);
+}
+
+.nav {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+padding: 16px 0;
+flex-wrap: wrap;
+}
+
+.brand {
+display: flex;
+align-items: center;
+gap: 12px;
+font-weight: 800;
+font-size: 1.1rem;
+}
+
+.brand-badge {
+width: 38px;
+height: 38px;
+border-radius: 12px;
+background: linear-gradient(135deg, var(--accent), #0284c7);
+display: grid;
+place-items: center;
+color: #fff;
+font-weight: 900;
+font-size: 1rem;
+}
+
+.nav-links {
+display: flex;
+gap: 18px;
+flex-wrap: wrap;
+font-size: 0.95rem;
+}
+
+.nav-links a {
+color: var(--muted);
+text-decoration: none;
+transition: color 0.2s ease;
+}
+
+.nav-links a:hover {
+color: var(--text);
+}
+
+.hero {
+padding: 56px 0 36px;
+}
+
+.pill {
+display: inline-flex;
+align-items: center;
+gap: 8px;
+padding: 6px 14px;
+border-radius: 999px;
+background: var(--accent-soft);
+color: #6ee7b7;
+border: 1px solid rgba(16, 185, 129, 0.3);
+font-size: 0.85rem;
+font-weight: 600;
+margin-bottom: 18px;
+}
+
+h1 {
+font-size: clamp(1.8rem, 4vw, 2.8rem);
+line-height: 1.25;
+margin-bottom: 16px;
+font-weight: 800;
+}
+
+.hero p {
+color: var(--muted);
+max-width: 760px;
+font-size: 1.05rem;
+margin-bottom: 24px;
+}
+
+.hero-actions {
+display: flex;
+gap: 12px;
+flex-wrap: wrap;
+}
+
+.btn {
+display: inline-flex;
+align-items: center;
+justify-content: center;
+gap: 8px;
+padding: 12px 20px;
+border-radius: 12px;
+border: 1px solid transparent;
+font-weight: 700;
+font-size: 0.95rem;
+cursor: pointer;
+text-decoration: none;
+transition: all 0.2s ease;
+}
+
+.btn-primary {
+background: var(--accent);
+color: #042f2e;
+}
+
+.btn-primary:hover {
+background: #34d399;
+}
+
+.btn-secondary {
+background: var(--surface-2);
+color: var(--text);
+border-color: var(--border);
+}
+
+.btn-secondary:hover {
+border-color: rgba(148, 163, 184, 0.35);
+}
+
+section {
+padding: 28px 0;
+}
+
+.section-head {
+margin-bottom: 20px;
+}
+
+.section-head h2 {
+font-size: 1.5rem;
+margin-bottom: 6px;
+}
+
+.section-head p {
+color: var(--muted);
+font-size: 0.95rem;
+}
+
+.grid-3 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+gap: 18px;
+}
+
+.grid-2 {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+gap: 20px;
+}
+
+.card {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 22px;
+}
+
+.card h3 {
+font-size: 1.12rem;
+margin-bottom: 8px;
+}
+
+.card p {
+color: var(--muted);
+font-size: 0.94rem;
+}
+
+.calc-box {
+background: var(--surface);
+border: 1px solid var(--border);
+border-radius: var(--radius);
+padding: 24px;
+}
+
+.form-grid {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+gap: 16px;
+margin-bottom: 18px;
+}
+
+label {
+display: block;
+font-size: 0.88rem;
+color: #cbd5e1;
+margin-bottom: 6px;
+font-weight: 600;
+}
+
+input, select, textarea {
+width: 100%;
+padding: 11px 13px;
+border-radius: 10px;
+border: 1px solid var(--border);
+background: var(--surface-2);
+color: var(--text);
+font-size: 0.95rem;
+outline: none;
+}
+
+input:focus, select:focus, textarea:focus {
+border-color: var(--accent);
+}
+
+.results {
+display: grid;
+grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+gap: 14px;
+margin-top: 18px;
+}
+
+.result-item {
+background: rgba(15, 23, 42, 0.85);
+border: 1px solid var(--border);
+border-radius: 12px;
+padding: 14px;
+}
+
+.result-label {
+font-size: 0.82rem;
+color: var(--muted);
+margin-bottom: 4px;
+}
+
+.result-value {
+font-size: 1.25rem;
+font-weight: 800;
+color: #6ee7b7;
+}
+
+.package-price {
+display: inline-block;
+margin: 12px 0;
+padding: 6px 12px;
+border-radius: 10px;
+background: var(--accent-soft);
+color: #6ee7b7;
+font-weight: 800;
+font-size: 1.05rem;
+}
+
+.package-list {
+list-style: none;
+margin: 12px 0 18px;
+color: #cbd5e1;
+font-size: 0.9rem;
+}
+
+.package-list li {
+margin-bottom: 6px;
+}
+
+.summary-box {
+margin-top: 16px;
+padding: 16px;
+border-radius: 12px;
+background: #090e1a;
+border: 1px dashed rgba(16, 185, 129, 0.45);
+color: #e2e8f0;
+font-size: 0.9rem;
+white-space: pre-line;
+display: none;
+}
+
+.disclaimer {
+margin-top: 24px;
+padding: 18px 20px;
+border-radius: var(--radius);
+background: rgba(245, 158, 11, 0.08);
+border: 1px solid rgba(245, 158, 11, 0.28);
+color: #fde68a;
+font-size: 0.88rem;
+}
+
+footer {
+margin-top: 44px;
+border-top: 1px solid var(--border);
+padding: 24px 0 36px;
+color: var(--muted);
+font-size: 0.88rem;
+text-align: center;
+}
+</style>
+</head>
+<body>
+<header>
+<div class="container nav">
+<div class="brand">
+<div class="brand-badge">AI</div>
+<span>Avatrade Insights Hub</span>
+</div>
+<nav class="nav-links">
+<a href="#features">الأدوات التعليمية</a>
+<a href="#calculator">حاسبة المخاطر</a>
+<a href="#services">الخدمات والنماذج</a>
+<a href="#terms">إخلاء المسؤولية</a>
+</nav>
+</div>
+</header>
+
+<main class="container">
+<section class="hero">
+<div class="pill">منصة تعليمية مستقلة • أدوات إدارة مخاطر ونماذج تنظيمية</div>
+<h1>تعلم أساسيات إدارة المخاطر ونظّم خططك بأدوات رقمية واضحة</h1>
+<p>
+منصة تعليمية وتنظيمية مستقلة توفر حاسبات مبسطة لفهم نسبة المخاطرة وحجم المركز، وقوالب رقمية لمساعدة المتعلمين والمنشئين على توثيق خططهم وقواعد الانضباط الذاتي.
+</p>
+<div class="hero-actions">
+<a href="#calculator" class="btn btn-primary">ابدأ حاسبة المخاطر</a>
+<a href="#services" class="btn btn-secondary">استعرض النماذج الرقمية</a>
+</div>
+</section>
+
+<section id="features">
+<div class="section-head">
+<h2>محاور المنصة التعليمية</h2>
+<p>أدوات مصممة لشرح المفاهيم الحسابية والانضباط العملي بأسلوب مبسط وشفاف.</p>
+</div>
+<div class="grid-3">
+<div class="card">
+<h3>انضباط حجم المخاطرة</h3>
+<p>تعرّف على كيفية تحديد مبلغ المخاطرة المسموح به كنسبة مئوية واضحة من الرصيد الافتراضي أو المخصص للتعلم.</p>
+</div>
+<div class="card">
+<h3>قوالب تتبع ومراجعة</h3>
+<p>نماذج جاهزة لتسجيل الملاحظات والدروس المستفادة ومراجعة الالتزام بالقواعد دون الاعتماد على العشوائية.</p>
+</div>
+<div class="card">
+<h3>استقلالية ووضوح قانوني</h3>
+<p>محتوى تعليمي مستقل بالكامل ولا يمثل توصية استثمارية أو خدمة وساطة مالية أو إدارة أموال للغير.</p>
+</div>
+</div>
+</section>
+
+<section id="calculator">
+<div class="section-head">
+<h2>حاسبة حجم الصفقة وإدارة المخاطر (تعليمية)</h2>
+<p>أدخل الأرقام الافتراضية أو التعليمية لمعرفة قيمة المخاطرة المقدرة وحجم الوحدة الحسابي.</p>
+</div>
+<div class="calc-box">
+<div class="form-grid">
+<div>
+<label for="capital">الرصيد المرجعي (وحدة /  )</label>
+<input type="number" id="pipValue" value="1" min="0.01" step="any" />
+</div>
+</div>
+
+<button type="button" class="btn btn-primary" onclick="calculateRisk()">احسب النتائج الآن</button>
+
+<div class="results">
+<div class="result-item">
+<div class="result-label">قيمة المخاطرة المسموحة</div>
+<div class="result-value" id="riskAmount">15.00</div>
+</div>
+<div class="result-item">
+<div class="result-label">حجم المركز التقديري</div>
+<div class="result-value" id="positionSize">0.30</div>
+</div>
+<div class="result-item">
+<div class="result-label">نسبة المخاطرة من الرصيد</div>
+<div class="result-value" id="effectiveRisk">1.50%</div>
+</div>
+</div>
+</div>
+</section>
+
+<section id="services">
+<div class="section-head">
+<h2>الباقات والنماذج الرقمية</h2>
+<p>نماذج رقمية تعليمية جاهزة لتنظيم خطط الدراسة والمتابعة الذاتية.</p>
+</div>
+<div class="grid-3">
+<div class="card">
+<h3>دليل أساسيات إدارة المخاطر</h3>
+<p>ملف إرشادي يشرح قواعد حماية الرصيد ومفاهيم وقف الخسارة ونسبة العائد إلى المخاطرة.</p>
+<div class="package-price">5 Pi</div>
+<ul class="package-list">
+<li>• قائمة فحص قبل اتخاذ أي قرار</li>
+<li>• أمثلة حسابية مبسطة</li>
+<li>• تسليم رقمي فوري</li>
+</ul>
+<button type="button" class="btn btn-secondary" onclick="selectPackage('دليل أساسيات إدارة المخاطر', '5 Pi')">طلب النموذج</button>
+</div>
+
+<div class="card">
+<h3>سجل المتابعة والمراجعة الأسبوعية</h3>
+<p>قالب منظم لتدوين الملاحظات الأسبوعية وتقييم الالتزام بالقواعد التعليمية المحددة مسبقاً.</p>
+<div class="package-price">10 Pi</div>
+<ul class="package-list">
+<li>• جدول مراجعة أسبوعي واضح</li>
+<li>• مؤشرات انضباط ذاتي</li>
+<li>• قابل للتخصيص الشخصي</li>
+</ul>
+<button type="button" class="btn btn-secondary" onclick="selectPackage('سجل المتابعة والمراجعة الأسبوعية', '10 Pi')">طلب النموذج</button>
+</div>
+
+<div class="card">
+<h3>حزمة القوالب الكاملة</h3>
+<p>تجمع الدليل الإرشادي وسجل المتابعة ونموذج خطة إدارة المخاطر في حزمة رقمية واحدة.</p>
+<div class="package-price">18 Pi</div>
+<ul class="package-list">
+<li>• جميع القوالب التعليمية</li>
+<li>• تحديثات دورية للنماذج</li>
+<li>• مناسب للمتعلمين والمنشئين</li>
+</ul>
+<button type="button" class="btn btn-secondary" onclick="selectPackage('حزمة القوالب الكاملة', '18 Pi')">طلب الحزمة</button>
+</div>
+</div>
+
+<div class="calc-box" style="margin-top: 22px;">
+<h3>نموذج تأكيد طلب رقمي</h3>
+<div class="form-grid" style="margin-top: 12px;">
+<div>
+<label for="selectedPkg">النموذج المختار</label>
+<input type="text" id="selectedPkg" value="دليل أساسيات إدارة المخاطر (5 Pi)" readonly />
+</div>
+<div>
+<label for="userNote">ملاحظة أو اسم المستخدم / المعرف</label>
+<input type="text" id="userNote" placeholder="مثال: طلب نسخة تعليمية" />
+</div>
+</div>
+<button type="button" class="btn btn-primary" onclick="buildOrderSummary()">توليد ملخص الطلب</button>
+<div class="summary-box" id="orderSummary"></div>
+</div>
+</section>
+
+<section id="terms">
+<div class="disclaimer">
+<strong>تنويه مهم وإخلاء مسؤولية:</strong> هذا الموقع مشروع مستقل ذو طابع تعليمي وتنظيمي فقط، ولا يمثل استشارة مالية أو استثمارية أو دعوة للتداول أو خدمة وساطة مالية منظمة. جميع الحسابات والنماذج المعروضة هي لأغراض تعليمية وتنظيمية عامة، ويتحمل المستخدم كامل المسؤولية عن قراراته واستخدامه للأدوات.
+</div>
+</section>
+</main>
+
+<footer>
+<div class="container">
+Avatrade Insights Hub — منصة تعليمية مستقلة • جميع الحقوق محفوظة
+</div>
+</footer>
+
+<script>
+function calculateRisk() {
+const capital = parseFloat(document.getElementById("capital").value) || 0;
+const riskPct = parseFloat(document.getElementById("riskPct").value) || 0;
+const stopPts = parseFloat(document.getElementById("stopPts").value) || 0;
+const pipValue = parseFloat(document.getElementById("pipValue").value) || 0;
+
+const riskAmount = (capital * riskPct) / 100;
+const denominator = stopPts * pipValue;
+const positionSize = denominator > 0 ? riskAmount / denominator : 0;
+
+document.getElementById("riskAmount").textContent = riskAmount.toFixed(2);
+document.getElementById("positionSize").textContent = positionSize.toFixed(2);
+document.getElementById("effectiveRisk").textContent = riskPct.toFixed(2) + "%";
+}
+
+function selectPackage(name, price) {
+const input = document.getElementById("selectedPkg");
+input.value = ${name} (${price});
+input.scrollIntoView({ behavior: "smooth", block: "center" });
+}
+
+function buildOrderSummary() {
+const pkg = document.getElementById("selectedPkg").value;
+const note = document.getElementById("userNote").value.trim() || "بدون ملاحظة إضافية";
+const box = document.getElementById("orderSummary");
+box.style.display = "block";
+box.textContent =
+ملخص طلب النموذج الرقمي:\n +
+• البند: ${pkg}\n+• الملاحظة: ${note}\n +
+• الحالة: جاهز لربط بوابة الدفع التجريبية/الرئيسية عبر Pi SDK;
+}
+
+calculateRisk();
+</script>
+</body>
+</html>
